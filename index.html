@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AVLA - Assurance Vente Location Auto</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet"/>
+
+  <style>
+    :root{
+      --primary:#04AA6D;
+      --primary-dark:#028a54;
+      --bg:#f8f9fa;
+      --text:#1f2937;
+      --muted:#6b7280;
+      --card:#ffffff;
+      --shadow:0 10px 30px rgba(0,0,0,.12);
+    }
+
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:"Roboto",system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      line-height:1.6;
+      padding-top:72px; /* espace sous la navbar fixe */
+    }
+
+    /* ===== NAVBAR ===== */
+    nav{
+      position:fixed; inset:0 0 auto 0; height:72px;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:12px 20px; z-index:1000;
+      background:linear-gradient(90deg,var(--primary),var(--primary-dark));
+      box-shadow:0 2px 12px rgba(0,0,0,.14);
+    }
+    .logo{color:#fff;font-weight:700;font-size:22px;letter-spacing:.3px;display:flex;gap:8px;align-items:center}
+    .nav-links{list-style:none;display:flex;gap:14px}
+    .nav-links a{
+      color:#fff; text-decoration:none; font-size:15px;
+      padding:9px 14px; border-radius:8px;
+      background:rgba(0,0,0,.18); transition:.25s;
+    }
+    .nav-links a:hover,.nav-links a.active{background:#fff;color:var(--primary-dark)}
+    /* Burger */
+    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+    .hamburger span{width:26px;height:3px;background:#fff;border-radius:4px;transition:.25s}
+
+    /* ===== SLIDER ===== */
+    .slider{
+      position:relative; width:100%; height:80vh; min-height:420px; overflow:hidden;
+      background:#000;
+      border-radius:0 0 18px 18px;
+    }
+    .slides{
+      display:flex; height:100%; width:100%;
+      transition:transform .6s ease-in-out;
+    }
+    .slide{
+      position:relative; min-width:100%; height:100%;
+    }
+    .slide img{
+      width:100%; height:100%; object-fit:cover; display:block; filter:brightness(.85);
+    }
+    /* overlay dégradé pour lisibilité */
+    .slide::after{
+      content:""; position:absolute; inset:0;
+      background:linear-gradient(180deg,rgba(0,0,0,.35) 0%, rgba(0,0,0,.35) 40%, rgba(0,0,0,.55) 100%);
+    }
+
+    /* Texte dynamique */
+    .caption-wrap{
+      position:absolute; left:50%; bottom:52px; transform:translateX(-50%);
+      display:flex; flex-direction:column; align-items:center; gap:14px;
+      z-index:5; padding:10px 14px;
+      border-radius:14px;
+      background:rgba(0,0,0,.25);
+      backdrop-filter: blur(6px);
+      box-shadow: var(--shadow);
+      max-width:min(92vw,1100px);
+    }
+    .caption{
+      color:#fff; font-weight:700;
+      font-size: clamp(18px, 3.8vw, 42px);
+      line-height:1.2; text-align:center;
+      white-space:nowrap; overflow:hidden;
+      display:inline-block; position:relative;
+    }
+    /* curseur qui clignote */
+    .caption::after{
+      content:""; display:inline-block; width:2px; height:1.2em;
+      background:#ffcc00; margin-left:6px;
+      animation:blink .8s step-end infinite alternate;
+      vertical-align:-3px;
+    }
+    @keyframes blink{from{opacity:0}to{opacity:1}}
+
+    .caption-sub{
+      color:#e5e7eb; font-size: clamp(12px, 2.2vw, 16px);
+      letter-spacing:.3px;
+    }
+    .cta-row{display:flex; gap:10px; flex-wrap:wrap; justify-content:center}
+    .btn{
+      appearance:none; border:none; cursor:pointer;
+      padding:12px 18px; border-radius:12px; font-weight:700; font-size:15px;
+      transition: transform .12s ease, box-shadow .2s ease, background .2s ease;
+      box-shadow:0 6px 16px rgba(0,0,0,.18);
+    }
+    .btn-primary{background:#ffffff;color:var(--primary-dark)}
+    .btn-primary:hover{transform:translateY(-2px)}
+    .btn-ghost{background:rgba(255,255,255,.16); color:#fff; border:1px dashed rgba(255,255,255,.45)}
+    .btn-ghost:hover{background:rgba(255,255,255,.26)}
+
+    /* Flèches */
+    .nav-arrow{
+      position:absolute; top:50%; transform:translateY(-50%);
+      width:44px; height:44px; border-radius:50%;
+      background:rgba(0,0,0,.45); color:#fff; border:none; cursor:pointer;
+      display:grid; place-items:center; font-size:18px; z-index:6;
+      transition:.25s;
+    }
+    .nav-arrow:hover{background:rgba(0,0,0,.72)}
+    .prev{left:16px}
+    .next{right:16px}
+
+    /* Dots */
+    .dots{
+      position:absolute; left:50%; transform:translateX(-50%);
+      bottom:16px; display:flex; gap:8px; z-index:7;
+    }
+    .dot{
+      width:9px; height:9px; border-radius:50%;
+      background:rgba(255,255,255,.6); border:1px solid rgba(0,0,0,.25);
+      cursor:pointer; transition:.25s;
+    }
+    .dot.active{background:#ffcc00; transform:scale(1.1)}
+
+    /* ===== SERVICES ===== */
+    section{padding:60px 18px}
+    .section-title{
+      text-align:center; font-size:clamp(22px,3.2vw,32px);
+      color:var(--primary-dark); margin-bottom:20px; font-weight:800;
+    }
+    .section-sub{ text-align:center; color:var(--muted); margin:0 auto 28px; max-width:720px}
+    .cards{
+      display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      max-width:1200px; margin:0 auto;
+    }
+    .card{
+      background:var(--card); border-radius:16px; padding:24px; box-shadow:var(--shadow);
+      transition:.25s; position:relative; overflow:hidden;
+    }
+    .card:hover{transform:translateY(-6px)}
+    .card .icon{
+      width:44px; height:44px; display:grid; place-items:center; border-radius:12px;
+      background: #eaf9f3; color:var(--primary-dark); margin-bottom:14px; font-size:20px;
+    }
+    .card h3{font-size:18px;margin-bottom:6px}
+    .card p{color:#4b5563; font-size:14px}
+    .price{font-weight:800; color:#111827; margin:10px 0 2px}
+
+    /* ===== TÉMOIGNAGES ===== */
+    .testimonials{background:#f3f4f6}
+    .t-row{
+      display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      max-width:1100px; margin:0 auto;
+    }
+    .t-card{
+      background:#fff; padding:20px; border-radius:16px; box-shadow:var(--shadow);
+      display:grid; gap:10px; align-content:start;
+      min-height:200px;
+    }
+    .t-head{display:flex; align-items:center; gap:12px}
+    .t-head img{width:54px;height:54px;border-radius:50%;object-fit:cover}
+    .stars{color:#f59e0b}
+
+    /* ===== FOOTER ===== */
+    footer{
+      background:#292c33; color:#e5e7eb; padding:44px 18px 20px;
+    }
+    footer .row{
+      display:grid; gap:22px; grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+      max-width:1200px; margin:0 auto 16px;
+    }
+    .footer-col h4{color:#ffcc00;margin-bottom:10px}
+    .footer-col a{color:#cbd5e1;text-decoration:none}
+    .footer-col a:hover{text-decoration:underline}
+    .copyright{
+      text-align:center; color:#9ca3af; font-size:13px; border-top:1px solid #394150; padding-top:12px
+    }
+
+    /* ===== WHATSAPP FLOAT ===== */
+    .float-whatsapp{
+      position:fixed; right:18px; bottom:18px; width:54px; height:54px; border-radius:50%;
+      display:grid; place-items:center; color:#fff; background:#25D366; font-size:24px;
+      box-shadow:var(--shadow); z-index:20; transition:.2s; animation:pulse 1.6s infinite;
+    }
+    .float-whatsapp:hover{transform:translateY(-2px)}
+    @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width:880px){
+      .nav-links{position:fixed; top:72px; right:-100%; height:calc(100vh - 72px); width:260px;
+        background:linear-gradient(180deg,var(--primary),var(--primary-dark));
+        padding:20px; display:flex; flex-direction:column; gap:12px; transition:.3s}
+      .nav-links.show{right:0}
+      .hamburger{display:flex}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo"><i class="fa-solid fa-car-side"></i> AVLA</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#top" class="active">Accueil</a></li>
+      <li><a href="location.html">Location</a></li>
+      <li><a href="vente.html">Vente</a></li>
+      <li><a href="assurance.html">Assurance</a></li>
+    </ul>
+    <div class="hamburger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- SLIDER (remplace la bannière) -->
+  <header class="slider" id="top" aria-label="Slider véhicules">
+    <div class="slides" id="slides">
+      <figure class="slide"><img src="images/location1.jpg" alt="Berline luxe"/></figure>
+      <figure class="slide"><img src="images/location2.jpg" alt="SUV moderne"/></figure>
+      <figure class="slide"><img src="images/location3.jpg" alt="Camion de déménagement"/></figure>
+      <figure class="slide"><img src="images/location4.jpeg" alt="Minibus 20 places"/></figure>
+    </div>
+
+    <button class="nav-arrow prev" id="prev" aria-label="Précédent"><i class="fa-solid fa-chevron-left"></i></button>
+    <button class="nav-arrow next" id="next" aria-label="Suivant"><i class="fa-solid fa-chevron-right"></i></button>
+
+    <div class="caption-wrap">
+      <div class="caption" id="caption"></div>
+      <div class="caption-sub">Assurance • Vente • Location — Partout, en toute sérénité</div>
+      <div class="cta-row">
+        <a href="location.html" class="btn btn-primary"><i class="fa-solid fa-key"></i> Louer un véhicule</a>
+        <a href="assurance.html" class="btn btn-ghost"><i class="fa-solid fa-shield-halved"></i> Obtenir une assurance</a>
+      </div>
+    </div>
+
+    <div class="dots" id="dots" aria-label="Indicateurs des slides"></div>
+  </header>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <h2 class="section-title">Nos services</h2>
+    <p class="section-sub">Des offres flexibles et des tarifs clairs pour vous accompagner au quotidien.</p>
+
+    <div class="cards">
+      <article class="card">
+        <div class="icon"><i class="fa-solid fa-car-rear"></i></div>
+        <h3>Location</h3>
+        <p class="price">Dès 20 000 FCFA / jour</p>
+        <p>Citadines, SUV, utilitaires — au meilleur prix, avec assistance incluse.</p>
+      </article>
+
+      <article class="card">
+        <div class="icon"><i class="fa-solid fa-tags"></i></div>
+        <h3>Vente</h3>
+        <p class="price">Occasions certifiées</p>
+        <p>Véhicules contrôlés, transparence totale, accompagnement administratif.</p>
+      </article>
+
+      <article class="card">
+        <div class="icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <h3>Assurance</h3>
+        <p class="price">Formules modulables</p>
+        <p>Du Tiers aux Tous risques, avec assistance 24/7 et bris de glace.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- TÉMOIGNAGES -->
+  <section class="testimonials">
+    <h2 class="section-title">Ils nous font confiance</h2>
+    <p class="section-sub">La satisfaction de nos clients guide chacune de nos actions.</p>
+
+    <div class="t-row">
+      <article class="t-card">
+        <div class="t-head">
+          <img src="images/mariage.jpg" alt="Portrait cliente">
+          <div>
+            <strong>Marie K.</strong><br/>
+            <span class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span>
+          </div>
+        </div>
+        <p>“Service impeccable pour mon mariage. Véhicule parfait et chauffeur très pro !”</p>
+      </article>
+
+      <article class="t-card">
+        <div class="t-head">
+          <img src="images/achete.jpg" alt="Portrait client">
+          <div>
+            <strong>Jean-Paul D.</strong><br/>
+            <span class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star-half-stroke"></i></span>
+          </div>
+        </div>
+        <p>“Achat sans stress chez AVLA. Prix correct, véhicule en excellent état.”</p>
+      </article>
+
+      <article class="t-card">
+        <div class="t-head">
+          <img src="images/location2.jpg" alt="Portrait client">
+          <div>
+            <strong>Oumar S.</strong><br/>
+            <span class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span>
+          </div>
+        </div>
+        <p>“Process rapide, véhicule propre, et assistance réactive. Je recommande !”</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="row">
+      <div class="footer-col">
+        <h4>AVLA</h4>
+        <p>Assurance • Vente • Location Auto</p>
+        <p>Notre métier : vous assurer un déplacement dans le confort.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <p><i class="fa-solid fa-phone"></i> 07 58 46 59 40</p>
+        <p><i class="fa-solid fa-phone"></i> 01 41 16 77 10</p>
+        <p><i class="fa-solid fa-envelope"></i> contact@avla.ci</p>
+        <p><i class="fa-solid fa-location-dot"></i> Mont-Orient</p>
+      </div>
+      <div class="footer-col">
+        <h4>Liens utiles</h4>
+        <p><a href="#top">Accueil</a></p>
+        <p><a href="location.html">Location</a></p>
+        <p><a href="vente.html">Vente</a></p>
+        <p><a href="assurance.html">Assurance</a></p>
+      </div>
+    </div>
+    <div class="copyright">© 2025 AVLA. Tous droits réservés.</div>
+  </footer>
+
+  <!-- WhatsApp -->
+  <a href="https://wa.me/2250758465940" class="float-whatsapp" aria-label="Contacter sur WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <script>
+    /* ===== NAV MOBILE ===== */
+    const burger = document.getElementById('burger');
+    const navLinks = document.getElementById('navLinks');
+    burger.addEventListener('click', () => {
+      const opened = navLinks.classList.toggle('show');
+      burger.setAttribute('aria-expanded', opened ? 'true' : 'false');
+    });
+
+    /* ===== SLIDER ===== */
+    const slidesWrap = document.getElementById('slides');
+    const slideEls = Array.from(document.querySelectorAll('.slide'));
+    const prevBtn = document.getElementById('prev');
+    const nextBtn = document.getElementById('next');
+    const dotsWrap = document.getElementById('dots');
+
+    let current = 0;
+    let auto = null;
+    const intervalMs = 5000;
+
+    // Crée les dots
+    slideEls.forEach((_, i)=>{
+      const d=document.createElement('button');
+      d.className='dot' + (i===0?' active':'');
+      d.setAttribute('aria-label', 'Aller au slide ' + (i+1));
+      d.addEventListener('click', ()=>goTo(i,true));
+      dotsWrap.appendChild(d);
+    });
+
+    const dots = Array.from(document.querySelectorAll('.dot'));
+
+    function updateUI(){
+      slidesWrap.style.transform=`translateX(${-current*100}%)`;
+      dots.forEach((dot,i)=>dot.classList.toggle('active', i===current));
+    }
+    function next(){ current=(current+1)%slideEls.length; updateUI(); }
+    function prev(){ current=(current-1+slideEls.length)%slideEls.length; updateUI(); }
+    function goTo(i, stopAuto=false){
+      current=i; updateUI();
+      if(stopAuto) restartAuto();
+    }
+    function startAuto(){ auto=setInterval(next, intervalMs); }
+    function stopAuto(){ clearInterval(auto); auto=null; }
+    function restartAuto(){ stopAuto(); startAuto(); }
+
+    nextBtn.addEventListener('click', ()=>{ next(); restartAuto(); });
+    prevBtn.addEventListener('click', ()=>{ prev(); restartAuto(); });
+
+    // Pause au survol
+    const slider = document.querySelector('.slider');
+    slider.addEventListener('mouseenter', stopAuto);
+    slider.addEventListener('mouseleave', startAuto);
+
+    // Swipe mobile
+    let startX=null;
+    slider.addEventListener('touchstart', e=>{ startX=e.touches[0].clientX; }, {passive:true});
+    slider.addEventListener('touchmove', e=>{
+      if(startX===null) return;
+      const dx = e.touches[0].clientX - startX;
+      if(Math.abs(dx)>60){
+        if(dx<0) next(); else prev();
+        restartAuto();
+        startX=null;
+      }
+    }, {passive:true});
+    slider.addEventListener('touchend', ()=>{ startX=null; });
+
+    // Lancer
+    updateUI(); startAuto();
+
+    /* ===== TEXTE DYNAMIQUE (machine à écrire) ===== */
+    const caption = document.getElementById('caption');
+    const phrases = [
+      "Votre mobilité, notre priorité 🚗",
+      "Assurance • Vente • Location 🔑",
+      "Conduisez l’esprit tranquille ✨"
+    ];
+    let phraseIndex = 0, charIndex = 0, deleting = false;
+
+    function typeLoop(){
+      const full = phrases[phraseIndex];
+      if(!deleting){
+        caption.textContent = full.slice(0, ++charIndex);
+        if(charIndex === full.length){
+          deleting = true;
+          setTimeout(typeLoop, 1700); // pause à la fin
+          return;
+        }
+      }else{
+        caption.textContent = full.slice(0, --charIndex);
+        if(charIndex === 0){
+          deleting = false;
+          phraseIndex = (phraseIndex+1) % phrases.length;
+        }
+      }
+      const speed = deleting ? 36 : 72; // vitesse d'effacement / d'écriture
+      setTimeout(typeLoop, speed);
+    }
+    typeLoop();
+
+    /* ===== Apparition douce des sections ===== */
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.style.transform='translateY(0)';
+          entry.target.style.opacity='1';
+          observer.unobserve(entry.target);
+        }
+      });
+    },{threshold:.15});
+
+    document.querySelectorAll('.card,.t-card').forEach(el=>{
+      el.style.transform='translateY(16px)';
+      el.style.opacity='0';
+      el.style.transition='all .6s ease';
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>

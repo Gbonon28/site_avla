@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assurance Auto - AVLA</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+/* ===== RESET ===== */
+* {margin:0;padding:0;box-sizing:border-box;}
+body {font-family: 'Roboto', sans-serif;line-height:1.6;color:#333;background:#fdfdfd;padding-top:70px;}
+
+/* ===== NAVBAR ===== */
+nav {background:linear-gradient(90deg,#04AA6D,#028a54);padding:12px 20px;display:flex;justify-content:space-between;align-items:center;position:fixed;top:0;left:0;width:100%;z-index:1000;}
+nav .logo {color:#fff;font-size:22px;font-weight:bold;}
+.nav-links {display:flex;gap:20px;}
+.nav-links a {color:#fff;text-decoration:none;padding:8px 12px;border-radius:6px;transition:0.3s;}
+.nav-links a:hover, .nav-links a.active {background:rgba(255,255,255,0.2);}
+.hamburger {display:none;flex-direction:column;cursor:pointer;}
+.hamburger span {height:3px;width:25px;background:white;margin:4px 0;border-radius:5px;transition:0.3s;}
+
+/* ===== BANNIERE ===== */
+.assurance-banner {background:#028a54;color:#fff;text-align:center;padding:120px 20px;border-radius:12px;}
+.assurance-banner h2 {font-size:2.5rem;margin-bottom:10px;}
+.assurance-banner p {font-size:1.2rem;}
+
+/* ===== ASSURANCE TYPES ===== */
+.assurance-types {padding:50px 20px;text-align:center;}
+.assurance-types h2 {margin-bottom:30px;color:#028a54;}
+.row {display:flex;flex-wrap:wrap;gap:20px;justify-content:center;}
+.assurance-col {background:#fff;border-radius:12px;padding:20px;width:300px;box-shadow:0 4px 15px rgba(0,0,0,0.1);transition:transform 0.3s, box-shadow 0.3s;}
+.assurance-col:hover {transform:translateY(-10px);box-shadow:0 10px 25px rgba(0,0,0,0.2);}
+.assurance-header i {font-size:2rem;color:#04AA6D;margin-bottom:10px;}
+.assurance-header h3 {margin-bottom:15px;}
+.assurance-body ul {list-style:none;text-align:left;padding-left:0;}
+.assurance-body li {margin-bottom:8px;}
+.assurance-body li i {color:#04AA6D;margin-right:8px;}
+.popular {border:2px solid #04AA6D;position:relative;}
+.popular-tag {position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:#ffcc00;color:#000;padding:5px 10px;border-radius:5px;font-weight:bold;}
+
+/* ===== BOUTONS ===== */
+.btn {background:#04AA6D;color:#fff;padding:10px 20px;border:none;border-radius:8px;font-weight:bold;cursor:pointer;transition:all 0.3s;display:inline-flex;align-items:center;gap:8px;}
+.btn:hover {background:#028a54;transform:translateY(-2px);}
+
+/* ===== CALCULATEUR ===== */
+.calculator-section {padding:50px 20px;text-align:center;background:#f4f4f4;border-radius:12px;margin-top:50px;}
+.calculator-container {max-width:600px;margin:0 auto;background:#fff;padding:30px;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,0.1);}
+.calculator-container h2 {margin-bottom:20px;color:#028a54;}
+.form-group {margin-bottom:15px;text-align:left;position:relative;}
+.form-group label {display:block;margin-bottom:5px;font-weight:bold;}
+.form-group input, .form-group select {width:100%;padding:12px 40px 12px 12px;border-radius:8px;border:1px solid #ccc;transition:0.3s;}
+.form-group input:focus, .form-group select:focus {border-color:#04AA6D;outline:none;}
+.form-group i {position:absolute;right:12px;top:35px;color:#04AA6D;}
+
+/* ===== RESULTAT ===== */
+.hidden {display:none;opacity:0;transform:translateY(20px);transition:all 0.5s;}
+#calculation-result.show {display:block;opacity:1;transform:translateY(0);}
+.result-box {font-size:1.7rem;color:#028a54;font-weight:bold;margin:10px 0;padding:15px 20px;background:linear-gradient(90deg,#d0f0e3,#a0e0c0);border-radius:8px;transition:transform 0.5s;}
+
+/* ===== WHY US ===== */
+.why-us {padding:50px 20px;text-align:center;}
+.why-us h2 {margin-bottom:30px;color:#028a54;}
+.why-col {width:250px;margin:10px;display:inline-block;vertical-align:top;text-align:center;}
+.why-col i {font-size:2rem;color:#04AA6D;margin-bottom:10px;transition:transform 0.3s;}
+.why-col:hover i {transform:scale(1.2);}
+.why-col h3 {margin-bottom:10px;}
+
+/* ===== FOOTER ===== */
+footer {background:#292c33;color:#fff;padding:40px 20px;text-align:center;}
+footer a {color:#ffcc00;text-decoration:none;}
+footer a:hover {text-decoration:underline;}
+
+/* ===== WHATSAPP FLOAT ===== */
+.float-whatsapp {position:fixed;bottom:20px;right:20px;background:#25D366;color:#fff;padding:15px;border-radius:50%;font-size:24px;display:flex;align-items:center;justify-content:center;z-index:1000;}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+    .nav-links {position:fixed;top:60px;right:-200px;width:200px;height:calc(100% - 60px);background:#028a54;flex-direction:column;padding:2rem;gap:1.5rem;transition:right 0.3s;}
+    .nav-links.active {right:0;}
+    .hamburger {display:flex;}
+    .row {flex-direction:column;align-items:center;}
+    .why-col {display:block;margin:20px auto;}
+}
+</style>
+</head>
+<body>
+<!-- NAVBAR -->
+<nav>
+    <div class="logo">🌐 AVLA</div>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Accueil</a></li>
+      <li><a href="location.html">Location</a></li>
+      <li><a href="vente.html">Vente</a></li>
+      <li><a href="assurance.html">Assurance</a></li>
+    </ul>
+    <div class="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+</nav>
+
+<!-- BANNIERE -->
+<section class="assurance-banner">
+    <div class="banner-text">
+        <h2>Assurance Auto</h2>
+        <p>Protégez votre véhicule avec nos solutions adaptées</p>
+    </div>
+</section>
+
+<!-- TYPES D'ASSURANCE -->
+<section class="assurance-types">
+    <h2>Nos Offres d'Assurance</h2>
+    <div class="row">
+        <div class="assurance-col">
+            <div class="assurance-header">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Assurance Tous Risques</h3>
+            </div>
+            <div class="assurance-body">
+                <ul>
+                    <li><i class="fas fa-check"></i> Protection complète</li>
+                    <li><i class="fas fa-check"></i> Dommages collision</li>
+                    <li><i class="fas fa-check"></i> Vol et incendie</li>
+                    <li><i class="fas fa-check"></i> Bris de glace</li>
+                    <li><i class="fas fa-check"></i> Assistance 24h/24</li>
+                </ul>
+                <button class="btn calculate-btn" data-type="tous-risques">Calculer mon devis</button>
+            </div>
+        </div>
+        
+        <div class="assurance-col popular">
+            <div class="popular-tag">Populaire</div>
+            <div class="assurance-header">
+                <i class="fas fa-car-crash"></i>
+                <h3>Assurance Tierce Collision</h3>
+            </div>
+            <div class="assurance-body">
+                <ul>
+                    <li><i class="fas fa-check"></i> Responsabilité civile</li>
+                    <li><i class="fas fa-check"></i> Dommages aux tiers</li>
+                    <li><i class="fas fa-check"></i> Défense pénale</li>
+                    <li><i class="fas fa-check"></i> Incendie et vol</li>
+                    <li><i class="fas fa-check"></i> Assistance limitée</li>
+                </ul>
+                <button class="btn calculate-btn" data-type="tierce-collision">Calculer mon devis</button>
+            </div>
+        </div>
+        
+        <div class="assurance-col">
+            <div class="assurance-header">
+                <i class="fas fa-file-contract"></i>
+                <h3>Assurance au Tiers</h3>
+            </div>
+            <div class="assurance-body">
+                <ul>
+                    <li><i class="fas fa-check"></i> Responsabilité civile</li>
+                    <li><i class="fas fa-check"></i> Protection juridique</li>
+                    <li><i class="fas fa-check"></i> Défense pénale</li>
+                    <li><i class="fas fa-times"></i> Pas de couverture dommages</li>
+                    <li><i class="fas fa-times"></i> Assistance optionnelle</li>
+                </ul>
+                <button class="btn calculate-btn" data-type="tiers">Calculer mon devis</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CALCULATEUR -->
+<section class="calculator-section">
+    <div class="calculator-container">
+        <h2>Estimation de votre prime d'assurance</h2>
+        <form id="insurance-calculator">
+            <div class="form-group">
+                <label for="vehicle-type">Type de véhicule</label>
+                <select id="vehicle-type" required>
+                    <option value="">Sélectionnez...</option>
+                    <option value="citadine">Citadine</option>
+                    <option value="berline">Berline</option>
+                    <option value="suv">SUV/4x4</option>
+                    <option value="utilitaire">Utilitaire</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="vehicle-value">Valeur du véhicule (FCFA)</label>
+                <input type="number" id="vehicle-value" min="1000000" required>
+            </div>
+            <div class="form-group">
+                <label for="driver-age">Âge du conducteur</label>
+                <input type="number" id="driver-age" min="18" max="80" required>
+            </div>
+            <div class="form-group">
+                <label for="driver-experience">Années de permis</label>
+                <input type="number" id="driver-experience" min="0" max="62" required>
+            </div>
+            <div class="form-group">
+                <label for="insurance-type">Type d'assurance</label>
+                <select id="insurance-type" required>
+                    <option value="">Sélectionnez...</option>
+                    <option value="tous-risques">Tous risques</option>
+                    <option value="tierce-collision">Tierce collision</option>
+                    <option value="tiers">Au tiers</option>
+                </select>
+            </div>
+            <button type="submit" class="btn">Calculer</button>
+        </form>
+        <div id="calculation-result" class="hidden">
+            <h3>Estimation de votre prime annuelle</h3>
+            <div class="result-box">
+                <span id="estimated-premium">0</span> FCFA
+            </div>
+            <p>Ce montant est une estimation. Pour une offre précise, contactez-nous.</p>
+            <a href="https://wa.me/2250758465940" class="btn">Obtenir un devis précis</a>
+        </div>
+    </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-us">
+    <h2>Pourquoi Choisir AVLA Assurance?</h2>
+    <div class="row">
+        <div class="why-col">
+            <i class="fas fa-hand-holding-usd"></i>
+            <h3>Tarifs Compétitifs</h3>
+            <p>Nous négocions les meilleures garanties au meilleur prix.</p>
+        </div>
+        <div class="why-col">
+            <i class="fas fa-headset"></i>
+            <h3>Service Client 24/7</h3>
+            <p>Une équipe disponible en permanence pour vous accompagner.</p>
+        </div>
+        <div class="why-col">
+            <i class="fas fa-file-signature"></i>
+            <h3>Rapidité</h3>
+            <p>Contrat établi en moins de 24h après acceptation du devis.</p>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    &copy; 2025 AVLA Assurance. Tous droits réservés.
+</footer>
+
+<!-- WhatsApp flottant -->
+<a href="https://wa.me/2250758465940" class="float-whatsapp">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- SCRIPT CALCULATEUR -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const form = document.getElementById("insurance-calculator");
+  const resultDiv = document.getElementById("calculation-result");
+  const premiumSpan = document.getElementById("estimated-premium");
+  const insuranceTypeSelect = document.getElementById("insurance-type");
+
+  // Fonction de calcul
+  function calculatePremium(vehicleValue, driverAge, driverExp, insuranceType) {
+      let coefficient = 1;
+      if (insuranceType === "tous-risques") coefficient = 0.05;
+      else if (insuranceType === "tierce-collision") coefficient = 0.035;
+      else if (insuranceType === "tiers") coefficient = 0.02;
+
+      if (driverAge < 25) coefficient += 0.01;
+      if (driverExp < 3) coefficient += 0.01;
+
+      return Math.round(vehicleValue * coefficient);
+  }
+
+  // Soumission du formulaire
+  form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      const vehicleValue = parseFloat(document.getElementById("vehicle-value").value);
+      const driverAge = parseInt(document.getElementById("driver-age").value);
+      const driverExp = parseInt(document.getElementById("driver-experience").value);
+      const insuranceType = document.getElementById("insurance-type").value;
+
+      const estimatedPremium = calculatePremium(vehicleValue, driverAge, driverExp, insuranceType);
+      premiumSpan.textContent = estimatedPremium.toLocaleString();
+      resultDiv.classList.add("show");
+      resultDiv.scrollIntoView({ behavior: "smooth" });
+  });
+
+  // Boutons rapides
+  const buttons = document.querySelectorAll(".calculate-btn");
+  buttons.forEach(btn => {
+      btn.addEventListener("click", () => {
+          const type = btn.getAttribute("data-type");
+          insuranceTypeSelect.value = type;
+          resultDiv.classList.remove("show");
+          form.scrollIntoView({ behavior: "smooth" });
+      });
+  });
+
+  // Hamburger menu
+  const hamburger = document.querySelector(".hamburger");
+  const navLinks = document.querySelector(".nav-links");
+  hamburger.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+  });
+});
+</script>
+</body>
+</html>

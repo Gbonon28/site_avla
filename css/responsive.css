@@ -1,0 +1,115 @@
+/* Pour les tablettes */
+@media (max-width: 1024px) {
+    .banner-text h2 {
+        font-size: 36px;
+    }
+    
+    .banner-text p {
+        font-size: 18px;
+    }
+    
+    .service-col, .featured-col {
+        flex-basis: 48%;
+        margin-bottom: 30px;
+    }
+    
+    .testimonial-col {
+        flex-basis: 100%;
+        margin-bottom: 30px;
+    }
+}
+
+/* Pour les mobiles */
+@media (max-width: 768px) {
+    nav {
+        padding: 15px 5%;
+    }
+    
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: -200px;
+        width: 200px;
+        height: 100vh;
+        background: var(--primary-color);
+        transition: right 0.5s;
+        z-index: 1001;
+        padding-top: 80px;
+    }
+    
+    .nav-links.active {
+        right: 0;
+    }
+    
+    .nav-links ul {
+        flex-direction: column;
+    }
+    
+    .nav-links ul li {
+        margin: 15px 0;
+    }
+    
+    .nav-links ul li a {
+        color: var(--white);
+    }
+    
+    nav .fa {
+        display: block;
+        color: var(--primary-color);
+        font-size: 22px;
+        cursor: pointer;
+    }
+    
+    .banner {
+        height: 80vh;
+        margin-top: 60px;
+    }
+    
+    .banner-text h2 {
+        font-size: 28px;
+    }
+    
+    .banner-text p {
+        font-size: 16px;
+    }
+    
+    .banner-btns {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .btn {
+        padding: 10px 20px;
+    }
+    
+    section {
+        padding: 60px 5%;
+    }
+    
+    h2 {
+        font-size: 28px;
+    }
+    
+    .services .row, .featured .row, .testimonials .row, footer .row {
+        flex-direction: column;
+    }
+    
+    .service-col, .featured-col, .footer-col {
+        flex-basis: 100%;
+        margin-bottom: 30px;
+    }
+    
+    .testimonial-col {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .testimonial-col img {
+        margin-right: 0;
+        margin-bottom: 15px;
+    }
+    
+    .cta {
+        padding: 60px 20px;
+    }
+}
